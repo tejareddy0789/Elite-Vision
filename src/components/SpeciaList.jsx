@@ -5,6 +5,14 @@ const eyeSpecialists = [
     title: "Ophthalmologist",
     description:
       "A medical doctor (MD/DO) who can diagnose and treat all eye diseases, prescribe medication, and perform eye surgery.",
+    subs: [
+      "Cornea & External Disease",
+      "Retina Specialist",
+      "Glaucoma Specialist",
+      "Pediatric Ophthalmologist",
+      "Neuro-Ophthalmologist",
+      "Oculoplastic Surgeon",
+    ],
   },
   {
     title: "Optometrist",
@@ -43,42 +51,37 @@ const eyeSpecialists = [
   },
 ];
 
-function Specialist() {
+export default function specialistList() {
   return (
-    <section
-      id="specialist"
-      className="py-24" style={{backgroundImage: 'linear-gradient(-225deg, #FFFEFF 0%, #D7FFFE 100%)'}}
-    >
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-[#000B58] mb-4">
-            Types of Eye Specialists
-          </h2>
-          <p className="text-gray-600 text-xl max-w-2xl mx-auto">
-            Explore the various types of eye care professionals and their
-            specialized roles in maintaining and improving vision health.
-          </p>
-        </div>
+    <div className="min-h-screen bg-gray-50 py-12 px-6">
+      <div className="max-w-5xl mx-auto">
+        <h1 className="text-4xl font-bold text-gray-800 text-center mb-10">
+          Types of Eye Specialists
+        </h1>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {eyeSpecialists.map((specialist, index) => (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {eyeSpecialists.map((item, index) => (
             <div
               key={index}
-              className="bg-white rounded-3xl p-6 shadow-md hover:shadow-lg transition-all border border-sky-100 hover:border-sky-300"
+              className="bg-white shadow-md rounded-xl p-6 border border-gray-200 hover:shadow-lg transition"
             >
-              <h3 className="text-lg font-semibold text-[#FF6363] mb-2 text-center">
-                {specialist.title}
-              </h3>
+              <h2 className="text-xl font-semibold text-blue-700 mb-3">
+                {item.title}
+              </h2>
 
-              <p className="text-[#034C53] text-sm text-center mb-4">
-                {specialist.description}
-              </p>
+              <p className="text-gray-700 mb-3">{item.description}</p>
+
+              {item.subs && (
+                <ul className="list-disc ml-5 text-gray-600 text-sm">
+                  {item.subs.map((sub, i) => (
+                    <li key={i}>{sub}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
-
-export default Specialist;
